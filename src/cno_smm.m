@@ -1,13 +1,26 @@
 function [x, info] = cno_smm(A, b, options)
-%CNO_SMM Recover sparse coefficients from real measurements b = A*x.
-%   [x,info] = cno_smm(A,b) selects a support using only A and b.
-%   Rows are measurements; columns are candidate signal coefficients.
-%   For noisy data, options.noiseBound is a bound on norm(A*x-b,2) in
-%   the original measurement units. With unknown, roughly independent
-%   equal-variance sensor noise, use options.noiseBound = 'estimate'.
-%   By default measurements are noiseless.
-%   options.mode = 'legacy' reproduces the original release. See README
-%   for swarm controls and diagnostics.
+%CNO_SMM Recover sparse coefficients from real linear measurements.
+%   x = cno_smm(A,b) estimates an n-by-1 signal from an m-by-n dense or
+%   sparse matrix A and an m-element vector b. The default assumes
+%   noiseless measurements and chooses the support automatically.
+%
+%   [x,info] = cno_smm(A,b,options) accepts a scalar struct. Options for
+%   the default solver are:
+%     noiseBound       Absolute bound on norm(A*x-b,2), default 0. Use
+%                      'estimate' for independent noise of similar variance.
+%     seed             Local random seed (default 1).
+%     numModels        Number of swarm members (default 3).
+%     stallIterations  Stagnation limit for swarm refinement (default 2).
+%     exponentRange    Initial exponent interval (default [-1 -0.2]).
+%     decayRange       Exponent multiplier interval (default [1.1 1.6]).
+%     mode             'auto' (default) or 'legacy' for the paper solver.
+%
+%   In auto mode, info reports sparsity, residualNorm, relativeResidual,
+%   residualTolerance, feasible, noiseBoundEstimated, method, mode and
+%   outerIterations. Residuals and bounds use the input measurement units,
+%   except relativeResidual, which is normalized by norm(b).
+%
+%   See also recover_dataset.
 
 if nargin < 3
     options = struct();

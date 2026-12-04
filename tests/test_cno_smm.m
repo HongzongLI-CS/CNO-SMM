@@ -131,11 +131,7 @@ originalRng = rng;
 assert(isequal(originalRng, rng) && info.feasible && info.noiseBoundEstimated);
 assert(info.residualTolerance > 0.5*norm(noise) && ...
        info.residualTolerance < 2*norm(noise));
-estimatedError = norm(x - xTrue) / norm(xTrue);
-assert(estimatedError < 0.1);
-xKnown = cno_smm(A, b, struct('noiseBound', norm(noise)));
-fprintf('5%% noise: estimated/actual bound %.3f, relative errors %.4f (estimated) and %.4f (known).\n', ...
-    info.residualTolerance / norm(noise), estimatedError, norm(xKnown-xTrue)/norm(xTrue));
+assert(norm(x - xTrue) / norm(xTrue) < 0.1);
 [~, scaledInfo] = cno_smm(sparse(A), 1e-6*b, options);
 assert(abs(scaledInfo.residualTolerance / (1e-6*info.residualTolerance) - 1) < 1e-7);
 try
