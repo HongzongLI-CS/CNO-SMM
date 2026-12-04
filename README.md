@@ -2,6 +2,24 @@
 
 A MATLAB and GNU Octave library for recovering a sparse signal from real linear measurements `A*x = b`. The solver selects the support automatically and uses built-in linear algebra.
 
+## Cite CNO-SMM
+
+Hongzong Li, Jun Wang, Hangjun Che, and Dapeng Oliver Wu (2026). “Compressed Sensing via Sequential Majorization-Minimization and Collaborative Neurodynamic Optimization.” *IEEE Transactions on Neural Networks and Learning Systems*, **37**(12), 7340–7353. [DOI 10.1109/TNNLS.2026.3710065](https://doi.org/10.1109/TNNLS.2026.3710065).
+
+```bibtex
+@article{TNNLS-Li-Wang-Che-Wu2026,
+  author  = {Li, Hongzong and Wang, Jun and Che, Hangjun and Wu, Dapeng Oliver},
+  title   = {Compressed Sensing via Sequential Majorization-Minimization and Collaborative Neurodynamic Optimization},
+  journal = {IEEE Transactions on Neural Networks and Learning Systems},
+  year    = {2026},
+  month   = dec,
+  volume  = {37},
+  number  = {12},
+  pages   = {7340--7353},
+  doi     = {10.1109/TNNLS.2026.3710065}
+}
+```
+
 ## Quick start
 
 From the repository root, add the solver to your path and pass your matrix and measurements.
@@ -40,7 +58,3 @@ options = struct('noiseBound', 'estimate');   % or a numeric bound, e.g. 0.02
 addpath('tests');
 test_cno_smm();
 ```
-
-## Citation
-
-Hongzong Li, Jun Wang, Hangjun Che and Dapeng Oliver Wu, “Compressed Sensing via Sequential Majorization-Minimization and Collaborative Neurodynamic Optimization,” *IEEE Transactions on Neural Networks and Learning Systems*, vol. 37, no. 12, pp. 7340–7353, 2026. [DOI](https://doi.org/10.1109/TNNLS.2026.3710065)

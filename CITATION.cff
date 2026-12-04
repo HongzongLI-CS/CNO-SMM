@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use CNO-SMM in your research, please cite the paper below."
+type: software
+title: "CNO-SMM"
+authors:
+  - family-names: Li
+    given-names: Hongzong
+    orcid: "https://orcid.org/0000-0002-5774-7557"
+repository-code: "https://github.com/HongzongLI-CS/CNO-SMM"
+preferred-citation:
+  type: article
+  title: "Compressed Sensing via Sequential Majorization-Minimization and Collaborative Neurodynamic Optimization"
+  authors:
+    - family-names: Li
+      given-names: Hongzong
+      orcid: "https://orcid.org/0000-0002-5774-7557"
+    - family-names: Wang
+      given-names: Jun
+      orcid: "https://orcid.org/0000-0002-1305-5735"
+    - family-names: Che
+      given-names: Hangjun
+      orcid: "https://orcid.org/0000-0002-8930-0039"
+    - family-names: Wu
+      given-names: Dapeng Oliver
+      orcid: "https://orcid.org/0000-0003-1755-0183"
+  journal: "IEEE Transactions on Neural Networks and Learning Systems"
+  year: 2026
+  month: 12
+  volume: 37
+  issue: 12
+  start: 7340
+  end: 7353
+  doi: "10.1109/TNNLS.2026.3710065"
