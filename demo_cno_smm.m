@@ -1,9 +1,15 @@
-function results = demo_cno_smm()
+function results = demo_cno_smm(options)
 %DEMO_CNO_SMM Run CNO-SMM on three archived compressed-sensing problems.
 %   results = demo_cno_smm() returns each estimate and its metrics. Each call
 %   to the solver uses only the sensing matrix A and the measurements b.
+%   demo_cno_smm(struct('mode','legacy')) reruns the original defaults.
 
+if nargin < 1
+    options = struct();
+end
 root = fileparts(mfilename('fullpath'));
+originalPath = path;
+restorePath = onCleanup(@() path(originalPath)); %#ok<NASGU>
 addpath(fullfile(root, 'src'));
 cases = {'problem_id_4', 'trial1_n300_m50_k10_ill_conditioned', ...
          'trial1_n300_m100_k10'};
@@ -13,7 +19,9 @@ fprintf('%-39s %-8s %5s %12s %12s %11s\n', ...
     'Dataset', 'Estimate', 'nnz', '||Ax-b||', 'Rel. error', 'Recovered?');
 for i = 1:numel(cases)
     data = load(fullfile(root, 'data', [cases{i} '.mat']));
-    x = cno_smm(data.A, data.b);
+    started = tic;
+    x = cno_smm(data.A, data.b, options);
+    results(i).seconds = toc(started);
     results(i).dataset = cases{i};
     results(i).x = x;
     results(i).fresh = metrics(data, x);
